@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>Mrunal Foods — Staff</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@600;700&family=Work+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg: #F5F6FB; --bg-alt: #EAF4EE; --white: #FFFFFF;
+    --deep-purple: #2E1A4D; --ink: #241F33;
+    --purple: #6C4AA6; --purple-deep: #55368A;
+    --blue: #2F72B0; --blue-deep: #235685;
+    --green: #2F8F5B; --green-deep: #226B44;
+    --orange: #E8823A; --orange-deep: #C96A26;
+    --red: #C24444; --red-deep: #9C3434;
+    --line: rgba(46,26,77,0.14);
+    --shadow: 0 10px 24px -12px rgba(46,26,77,0.28);
+  }
+  *{box-sizing:border-box;}
+  body{margin:0; background:var(--bg); color:var(--ink); font-family:'Work Sans', sans-serif;}
+  h1,h2,h3{font-family:'Fraunces', serif; color:var(--deep-purple); margin:0;}
+  button{font-family:inherit; cursor:pointer;}
+  input{font-family:inherit;}
+  .hidden{display:none !important;}
+
+  /* ---- Login screen ---- */
+  #loginScreen{min-height:100vh; display:flex; align-items:center; justify-content:center; padding:20px;}
+  .login-card{background:var(--white); border-radius:18px; box-shadow:var(--shadow); padding:32px 26px; width:100%; max-width:380px; text-align:center;}
+  .login-card h1{font-size:1.5rem; margin-bottom:4px;}
+  .login-card p.sub{color:#5c556b; font-size:0.88rem; margin:0 0 22px;}
+  .field{text-align:left; margin-bottom:14px;}
+  .field label{display:block; font-size:0.8rem; font-weight:600; margin-bottom:5px; color:var(--deep-purple);}
+  .field input{width:100%; padding:12px 14px; border-radius:10px; border:1.5px solid var(--line); font-size:0.95rem; background:var(--bg);}
+  .btn{display:inline-flex; align-items:center; justify-content:center; gap:8px; padding:12px 22px; border-radius:100px; font-weight:700; font-size:0.92rem; border:none; width:100%;}
+  .btn-primary{background:var(--blue); color:white;} .btn-primary:hover{background:var(--blue-deep);}
+  .btn-outline{background:transparent; border:2px solid var(--deep-purple); color:var(--deep-purple);}
+  .login-hint{font-size:0.76rem; color:#8d84a0; margin-top:14px;}
+  .login-error{background:#FBE7E7; color:var(--red-deep); border-radius:8px; padding:9px 12px; font-size:0.82rem; margin-bottom:12px; display:none;}
+  .login-links{margin-top:16px; display:flex; flex-direction:column; gap:8px;}
+  .login-links a, .login-links button{background:none; border:none; color:var(--purple-deep); font-size:0.82rem; font-weight:600; text-decoration:underline; padding:0;}
+
+  /* ---- Change passcode modal ---- */
+  .modal-overlay{position:fixed; inset:0; background:rgba(36,31,51,0.5); display:flex; align-items:center; justify-content:center; z-index:60; padding:20px;}
+  .modal-box{background:white; border-radius:16px; padding:24px; width:100%; max-width:360px;}
+  .modal-box h3{margin-bottom:16px; font-size:1.15rem;}
+
+  /* ---- Dashboard ---- */
+  header{background:var(--white); border-bottom:1px solid var(--line); position:sticky; top:0; z-index:10;}
+  .header-row{display:flex; align-items:center; justify-content:space-between; padding:14px 18px; max-width:900px; margin:0 auto; flex-wrap:wrap; gap:10px;}
+  .header-row h2{font-size:1.15rem;}
+  .header-row .who{font-size:0.78rem; color:#5c556b; font-weight:500;}
+  .header-actions{display:flex; gap:8px;}
+  .btn-sm{padding:8px 14px; font-size:0.78rem; border-radius:100px; border:1.5px solid var(--line); background:var(--white); font-weight:600; color:var(--ink);}
+  .btn-sm:hover{background:var(--bg);}
+
+  .wrap{max-width:900px; margin:0 auto; padding:18px;}
+  .tabs{display:flex; gap:8px; flex-wrap:wrap; margin-bottom:18px;}
+  .tab{padding:8px 16px; border-radius:100px; border:1.5px solid var(--line); background:var(--white); font-weight:600; font-size:0.82rem; color:var(--ink);}
+  .tab.active{background:var(--deep-purple); border-color:var(--deep-purple); color:white;}
+
+  .refresh-note{font-size:0.76rem; color:#8d84a0; margin-bottom:14px; display:flex; align-items:center; gap:6px;}
+  .dot{width:7px; height:7px; border-radius:50%; background:var(--green); display:inline-block; animation:pulse 1.6s infinite;}
+  @keyframes pulse{0%,100%{opacity:1;}50%{opacity:0.3;}}
+
+  .order-list{display:flex; flex-direction:column; gap:14px;}
+  .empty-note{text-align:center; color:#8d84a0; padding:50px 20px; font-size:0.92rem;}
+  .order-card{background:var(--white); border:1px solid var(--line); border-radius:14px; padding:16px; box-shadow:var(--shadow);}
+  .order-top{display:flex; justify-content:space-between; align-items:flex-start; gap:10px; margin-bottom:8px;}
+  .order-id{font-weight:700; font-size:0.95rem; color:var(--deep-purple);}
+  .order-time{font-size:0.74rem; color:#8d84a0;}
+  .status-badge{font-size:0.7rem; font-weight:700; padding:4px 11px; border-radius:100px; text-transform:uppercase; letter-spacing:0.02em; white-space:nowrap;}
+  .status-new{background:#DCEBF6; color:var(--blue-deep);}
+  .status-accepted{background:#EBE1F7; color:var(--purple-deep);}
+  .status-ready{background:#DCF1E2; color:var(--green-deep);}
+  .status-declined{background:#F8DEDE; color:var(--red-deep);}
+  .order-customer{font-weight:700; font-size:0.98rem; margin-bottom:2px;}
+  .order-phone{font-size:0.82rem; color:#5c556b; margin-bottom:10px;}
+  .order-items{font-size:0.86rem; color:var(--ink); background:var(--bg); border-radius:8px; padding:10px 12px; margin-bottom:10px; white-space:pre-line; line-height:1.5;}
+  .order-foot{display:flex; justify-content:space-between; align-items:center; margin-bottom:12px; font-size:0.88rem;}
+  .order-subtotal{font-weight:700; color:var(--deep-purple);}
+  .pay-pill{font-size:0.72rem; font-weight:700; padding:3px 10px; border-radius:100px; background:var(--bg-alt); color:var(--green-deep);}
+  .order-actions{display:flex; gap:8px; flex-wrap:wrap;}
+  .act-btn{flex:1; min-width:90px; padding:10px 12px; border-radius:100px; border:none; font-weight:700; font-size:0.82rem; color:white;}
+  .act-accept{background:var(--green);} .act-accept:hover{background:var(--green-deep);}
+  .act-decline{background:var(--red);} .act-decline:hover{background:var(--red-deep);}
+  .act-ready{background:var(--purple);} .act-ready:hover{background:var(--purple-deep);}
+  .act-chat{background:var(--blue);} .act-chat:hover{background:var(--blue-deep);}
+  .act-btn:disabled{opacity:0.4; cursor:not-allowed;}
+</style>
+</head>
+<body>
+
+<!-- ===================== LOGIN SCREEN ===================== -->
+<div id="loginScreen">
+  <div class="login-card">
+    <h1>Mrunal Foods</h1>
+    <p class="sub">Staff order desk</p>
+    <div class="login-error" id="loginError"></div>
+    <div class="field">
+      <label>Your name</label>
+      <input type="text" id="loginName" placeholder="e.g. Mrunal / Aunty / Staff name">
+    </div>
+    <div class="field">
+      <label>Passcode</label>
+      <input type="password" id="loginPasscode" placeholder="4-digit passcode" inputmode="numeric" maxlength="12">
+    </div>
+    <button class="btn btn-primary" id="loginBtn">Log in</button>
+    <p class="login-hint">First time logging in? Use passcode <strong>0000</strong> — you can set your own right after.</p>
+    <div class="login-links">
+      <button id="forgotBtn">Forgot your passcode? Contact the owner</button>
+    </div>
+  </div>
+</div>
+
+<!-- ===================== CHANGE PASSCODE MODAL ===================== -->
+<div class="modal-overlay hidden" id="changeModal">
+  <div class="modal-box">
+    <h3>Change your passcode</h3>
+    <div class="login-error" id="changeError"></div>
+    <div class="field"><label>Current passcode</label><input type="password" id="oldPasscode" inputmode="numeric"></div>
+    <div class="field"><label>New passcode (min 4 digits)</label><input type="password" id="newPasscode1" inputmode="numeric"></div>
+    <div class="field"><label>Confirm new passcode</label><input type="password" id="newPasscode2" inputmode="numeric"></div>
+    <div style="display:flex; gap:8px;">
+      <button class="btn btn-outline" id="cancelChangeBtn">Cancel</button>
+      <button class="btn btn-primary" id="saveChangeBtn">Save</button>
+    </div>
+  </div>
+</div>
+
+<!-- ===================== DASHBOARD ===================== -->
+<div id="dashboard" class="hidden">
+  <header>
+    <div class="header-row">
+      <div>
+        <h2>Order desk</h2>
+        <div class="who">Logged in as <strong id="whoName"></strong></div>
+      </div>
+      <div class="header-actions">
+        <button class="btn-sm" id="changePasscodeBtn">Change passcode</button>
+        <button class="btn-sm" id="logoutBtn">Log out</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="wrap">
+    <div class="tabs" id="tabs">
+      <button class="tab active" data-filter="active">Active</button>
+      <button class="tab" data-filter="New">New</button>
+      <button class="tab" data-filter="Accepted">Accepted</button>
+      <button class="tab" data-filter="Ready">Ready</button>
+      <button class="tab" data-filter="Declined">Declined</button>
+      <button class="tab" data-filter="all">All</button>
+    </div>
+    <div class="refresh-note"><span class="dot"></span> Auto-refreshing every 10 seconds</div>
+    <div class="order-list" id="orderList">
+      <div class="empty-note">Loading orders…</div>
+    </div>
+  </div>
+</div>
+
+<script>
+  // Paste the same Google Apps Script Web App URL used in mrunal-foods.html here.
+  const API_URL = "PASTE_YOUR_APPS_SCRIPT_URL_HERE";
+  const OWNER_WHATSAPP = "919607383787"; // Mrunal Foods owner -- used for "forgot passcode"
+
+  const loginScreen = document.getElementById('loginScreen');
+  const dashboard = document.getElementById('dashboard');
+  const loginError = document.getElementById('loginError');
+
+  function showLoginError(msg){ loginError.textContent = msg; loginError.style.display = 'block'; }
+  function hideLoginError(){ loginError.style.display = 'none'; }
+
+  function apiPost(payload){
+    return fetch(API_URL, {
+      method: 'POST',
+      headers: {'Content-Type': 'text/plain;charset=utf-8'},
+      body: JSON.stringify(payload)
+    }).then(r => r.json());
+  }
+  function apiGet(action){
+    return fetch(`${API_URL}?action=${action}&t=${Date.now()}`).then(r => r.json());
+  }
+
+  function checkApiConfigured(){
+    if(!API_URL || API_URL.indexOf('PASTE_YOUR') === 0){
+      showLoginError('This site isn\'t connected to the order backend yet. Paste the Apps Script URL into the API_URL constant in this file.');
+      return false;
+    }
+    return true;
+  }
+
+  // ---- Login ----
+  document.getElementById('loginBtn').addEventListener('click', () => {
+    hideLoginError();
+    if(!checkApiConfigured()) return;
+    const name = document.getElementById('loginName').value.trim();
+    const passcode = document.getElementById('loginPasscode').value.trim();
+    if(!name || !passcode){ showLoginError('Please enter your name and passcode.'); return; }
+
+    apiPost({action:'login', name, passcode}).then(res => {
+      if(res.success){
+        localStorage.setItem('mf_staff_name', res.name);
+        enterDashboard(res.name);
+      } else {
+        showLoginError(res.error || 'Could not log in.');
+      }
+    }).catch(() => showLoginError('Could not reach the server. Check your internet connection.'));
+  });
+
+  document.getElementById('forgotBtn').addEventListener('click', () => {
+    const msg = `Hi! I forgot my staff passcode for the Mrunal Foods order desk. Could you reset it or tell me the current one?`;
+    window.open(`https://wa.me/${OWNER_WHATSAPP}?text=${encodeURIComponent(msg)}`, '_blank');
+  });
+
+  function enterDashboard(name){
+    document.getElementById('whoName').textContent = name;
+    loginScreen.classList.add('hidden');
+    dashboard.classList.remove('hidden');
+    loadOrders();
+    startPolling();
+  }
+
+  document.getElementById('logoutBtn').addEventListener('click', () => {
+    localStorage.removeItem('mf_staff_name');
+    stopPolling();
+    dashboard.classList.add('hidden');
+    loginScreen.classList.remove('hidden');
+    document.getElementById('loginPasscode').value = '';
+  });
+
+  // auto-login if this device remembers a name (still required passcode-verified session per load is skipped
+  // for convenience on a shared shop device -- staff can always log out)
+  window.addEventListener('DOMContentLoaded', () => {
+    const remembered = localStorage.getItem('mf_staff_name');
+    if(remembered) enterDashboard(remembered);
+  });
+
+  // ---- Change passcode ----
+  const changeModal = document.getElementById('changeModal');
+  document.getElementById('changePasscodeBtn').addEventListener('click', () => {
+    document.getElementById('changeError').style.display = 'none';
+    document.getElementById('oldPasscode').value = '';
+    document.getElementById('newPasscode1').value = '';
+    document.getElementById('newPasscode2').value = '';
+    changeModal.classList.remove('hidden');
+  });
+  document.getElementById('cancelChangeBtn').addEventListener('click', () => changeModal.classList.add('hidden'));
+  document.getElementById('saveChangeBtn').addEventListener('click', () => {
+    const errBox = document.getElementById('changeError');
+    errBox.style.display = 'none';
+    const oldPasscode = document.getElementById('oldPasscode').value.trim();
+    const p1 = document.getElementById('newPasscode1').value.trim();
+    const p2 = document.getElementById('newPasscode2').value.trim();
+    if(p1 !== p2){ errBox.textContent = 'New passcodes don\'t match.'; errBox.style.display = 'block'; return; }
+    apiPost({action:'changePasscode', name: document.getElementById('whoName').textContent, oldPasscode, newPasscode: p1})
+      .then(res => {
+        if(res.success){ changeModal.classList.add('hidden'); alert('Passcode updated!'); }
+        else { errBox.textContent = res.error || 'Could not change passcode.'; errBox.style.display = 'block'; }
+      }).catch(() => { errBox.textContent = 'Could not reach the server.'; errBox.style.display = 'block'; });
+  });
+
+  // ---- Orders ----
+  let allOrders = [];
+  let currentFilter = 'active';
+  let pollTimer = null;
+
+  document.getElementById('tabs').addEventListener('click', (e) => {
+    if(e.target.classList.contains('tab')){
+      document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+      e.target.classList.add('active');
+      currentFilter = e.target.dataset.filter;
+      renderOrders();
+    }
+  });
+
+  function loadOrders(){
+    apiGet('list').then(res => {
+      if(res.success){ allOrders = res.orders; renderOrders(); }
+    }).catch(() => {});
+  }
+  function startPolling(){ pollTimer = setInterval(loadOrders, 10000); }
+  function stopPolling(){ if(pollTimer) clearInterval(pollTimer); }
+
+  function timeAgo(iso){
+    const diffMs = Date.now() - new Date(iso).getTime();
+    const mins = Math.floor(diffMs / 60000);
+    if(mins < 1) return 'just now';
+    if(mins < 60) return `${mins}m ago`;
+    const hrs = Math.floor(mins / 60);
+    if(hrs < 24) return `${hrs}h ago`;
+    return `${Math.floor(hrs/24)}d ago`;
+  }
+
+  function waLink(phone, orderId){
+    let digits = String(phone).replace(/\D/g, '');
+    if(digits.length === 10) digits = '91' + digits;
+    const msg = `Hi! This is Mrunal Foods regarding your order ${orderId}.`;
+    return `https://wa.me/${digits}?text=${encodeURIComponent(msg)}`;
+  }
+
+  function renderOrders(){
+    const list = document.getElementById('orderList');
+    let filtered = allOrders;
+    if(currentFilter === 'active') filtered = allOrders.filter(o => o.status === 'New' || o.status === 'Accepted');
+    else if(currentFilter !== 'all') filtered = allOrders.filter(o => o.status === currentFilter);
+
+    if(filtered.length === 0){
+      list.innerHTML = '<div class="empty-note">No orders here right now.</div>';
+      return;
+    }
+
+    list.innerHTML = filtered.map(o => {
+      const statusClass = 'status-' + o.status.toLowerCase();
+      let actions = `<button class="act-btn act-chat" onclick="window.open('${waLink(o.phone, o.orderId)}','_blank')">💬 Chat</button>`;
+      if(o.status === 'New'){
+        actions = `<button class="act-btn act-accept" onclick="setStatus('${o.orderId}','Accepted')">Accept</button>
+                   <button class="act-btn act-decline" onclick="setStatus('${o.orderId}','Declined')">Decline</button>` + actions;
+      } else if(o.status === 'Accepted'){
+        actions = `<button class="act-btn act-ready" onclick="setStatus('${o.orderId}','Ready')">Mark ready</button>` + actions;
+      }
+      return `
+        <div class="order-card">
+          <div class="order-top">
+            <div><div class="order-id">${o.orderId}</div><div class="order-time">${timeAgo(o.timestamp)}</div></div>
+            <span class="status-badge ${statusClass}">${o.status}</span>
+          </div>
+          <div class="order-customer">${escapeHtml(o.name)}</div>
+          <div class="order-phone">${escapeHtml(o.phone)}</div>
+          <div class="order-items">${escapeHtml(o.items)}</div>
+          <div class="order-foot">
+            <span class="order-subtotal">₹${o.subtotal}</span>
+            <span class="pay-pill">${escapeHtml(o.payMethod)}</span>
+          </div>
+          <div class="order-actions">${actions}</div>
+        </div>`;
+    }).join('');
+  }
+
+  function setStatus(orderId, status){
+    apiPost({action:'updateStatus', orderId, status}).then(res => {
+      if(res.success) loadOrders();
+      else alert(res.error || 'Could not update order.');
+    }).catch(() => alert('Could not reach the server.'));
+  }
+
+  function escapeHtml(str){
+    return String(str).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  }
+</script>
+</body>
+</html>
